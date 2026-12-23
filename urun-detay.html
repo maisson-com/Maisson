@@ -3,46 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ürün Detayı | MAISSON</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600&family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6">
+    <title>Ürün | MAISSON</title>
+    <meta name="description" content="MAISSON ürün detayları: fiyat, beden ve sipariş bilgisi.">
+    <meta name="theme-color" content="#080809">
+    <script src="preloader.js?v=1"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=1">
     <link rel="icon" type="image/png" href="favicon.png">
-    <style>
-        .product-detail-page { max-width: 1200px; margin: 40px auto; padding: 0 50px; display: flex; gap: 50px; }
-        .product-gallery { flex: 1; display: flex; flex-direction: column; gap: 15px; }
-        .product-image-large { border: 1px solid var(--border-color); background-color: var(--card-bg); }
-        .product-image-large img { width: 100%; display: block; }
-        .thumbnail-list { display: flex; gap: 10px; flex-wrap: wrap; }
-        .thumbnail-list img { width: 80px; height: 80px; object-fit: cover; border: 2px solid transparent; cursor: pointer; opacity: 0.6; }
-        .thumbnail-list img.active { border-color: var(--gold); opacity: 1; }
-        .product-details { flex: 1; }
-        .product-details h1 { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--light-text); margin-bottom: 20px; }
-        .product-price-large { font-size: 2rem; color: var(--gold); margin-bottom: 30px; }
-        .size-buttons { display: flex; gap: 10px; margin-bottom: 30px; }
-        .size-btn { background: transparent; border: 1px solid var(--border-color); color: var(--light-text); padding: 10px 20px; cursor: pointer; }
-        .size-btn.active { background: var(--gold); color: var(--dark-bg); }
-        .size-btn.out-of-stock { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
-        @media (max-width: 900px) { .product-detail-page { flex-direction: column; padding: 0 20px; } }
-    </style>
 </head>
 <body>
+    <a class="skip-link" href="#main">İçeriğe geç</a>
+
     <header>
         <div class="header-left">
-            <a href="index.html" class="logo"><img src="logo.png" alt="Maisson Logo"></a>
-            <nav><ul><li><a href="index.html">Ana Sayfa</a></li></ul></nav>
+            <a href="index.html" class="logo" aria-label="MAISSON — Ana Sayfa">
+                <img src="logo.png" alt="MAISSON" width="60" height="60">
+            </a>
+            <nav id="site-nav" aria-label="Ana menü">
+                <ul>
+                    <li><a href="index.html" data-tr="Ana Sayfa" data-en="Home" data-ar="الرئيسية">Ana Sayfa</a></li>
+                    <li><a href="index.html#categories-section" class="active" data-tr="Koleksiyonlar" data-en="Collections" data-ar="المجموعات">Koleksiyonlar</a></li>
+                    <li><a href="hakkimizda.html" data-tr="Hakkımızda" data-en="About Us" data-ar="من نحن">Hakkımızda</a></li>
+                    <li><a href="kvkk.html" data-tr="KVKK &amp; Çerezler" data-en="KVKK &amp; Cookies" data-ar="KVKK وملفات تعريف الارتباط">KVKK &amp; Çerezler</a></li>
+                </ul>
+            </nav>
         </div>
-        <div class="header-right">
-            <div class="lang-selector">
-                <button class="active" onclick="changeLang('tr', this)">TR</button>
-                <button onclick="changeLang('en', this)">EN</button>
-                <button onclick="changeLang('ar', this)">AR</button>
+
+        <form class="search-center" action="index.html#products" method="get" role="search" aria-label="Ürün arama" data-aria-tr="Ürün arama" data-aria-en="Product search" data-aria-ar="بحث المنتجات">
+            <div class="trendyol-search-bar">
+                <button type="submit" class="search-icon" aria-label="Ara" data-aria-tr="Ara" data-aria-en="Search" data-aria-ar="بحث"></button>
+                <input type="search" id="siteSearch" name="q" placeholder="Ürün ara..." autocomplete="off"
+                       aria-label="Ürün ara" data-aria-tr="Ürün ara" data-aria-en="Search products" data-aria-ar="ابحث عن المنتجات"
+                       data-placeholder-tr="Ürün ara..." data-placeholder-en="Search products..." data-placeholder-ar="ابحث عن المنتجات...">
+                <button type="button" class="search-clear" aria-label="Aramayı temizle" data-aria-tr="Aramayı temizle" data-aria-en="Clear search" data-aria-ar="مسح البحث" hidden>×</button>
             </div>
-            <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">🌙</span></button>
+        </form>
+
+        <div class="header-right">
+            <div class="lang-selector" role="group" aria-label="Dil seçimi" data-aria-tr="Dil seçimi" data-aria-en="Language selection" data-aria-ar="اختيار اللغة">
+                <button type="button" class="active" aria-pressed="true" onclick="changeLang('tr', this)">TR</button>
+                <button type="button" aria-pressed="false" onclick="changeLang('en', this)">EN</button>
+                <button type="button" aria-pressed="false" onclick="changeLang('ar', this)">AR</button>
+            </div>
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Temayı değiştir" data-aria-tr="Temayı değiştir" data-aria-en="Toggle theme" data-aria-ar="تبديل المظهر">
+                <span id="themeIcon">🌙</span>
+            </button>
+            <button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span>
+            </button>
             <div id="adminBtnContainer"></div>
         </div>
     </header>
 
-    <div class="product-detail-page" id="productDetailContainer"></div>
+    <main id="main" tabindex="-1">
+        <div class="product-detail-page" id="productDetailContainer" aria-busy="true" aria-live="polite">
+            <div class="page-loader" role="status" aria-label="Yükleniyor" data-aria-tr="Yükleniyor" data-aria-en="Loading" data-aria-ar="جار التحميل"></div>
+        </div>
+    </main>
 
     <footer>
         <div class="footer-container">
@@ -61,8 +80,7 @@
             <div class="footer-links-col">
                 <h4 data-tr="SOSYAL MEDYA" data-en="SOCIAL MEDIA" data-ar="وسائل التواصل الاجتماعي">SOSYAL MEDYA</h4>
                 <ul>
-                    <li><a href="https://www.instagram.com/scnmaisson" target="_blank">Instagram</a></li>
-                    <li><a href="#" target="_blank">TikTok</a></li>
+                    <li><a href="https://www.instagram.com/scnmaisson" target="_blank" rel="noopener">Instagram</a></li>
                 </ul>
             </div>
             <div class="footer-links-col">
@@ -80,11 +98,11 @@
 
     <script type="module" src="dil.js"></script>
     <script type="module">
-        (function() {
+        (function () {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('admin') === '1') sessionStorage.setItem('maissonAdminMode', 'true');
             if (sessionStorage.getItem('maissonAdminMode') === 'true') {
-                document.addEventListener('DOMContentLoaded', function() {
+                document.addEventListener('DOMContentLoaded', function () {
                     const container = document.getElementById('adminBtnContainer');
                     if (container) container.innerHTML = '<a href="admin.html" class="admin-btn">🔧 <span>Yöneticiye Dön</span></a>';
                 });
@@ -95,53 +113,157 @@
         const dbRef = window.firebaseRef;
         const dbOnValue = window.firebaseOnValue;
 
-        document.addEventListener('DOMContentLoaded', function() {
-            const params = new URLSearchParams(window.location.search);
-            const productId = params.get('id');
-            if (!db || !productId) return;
+        const container = document.getElementById('productDetailContainer');
+        const productId = new URLSearchParams(window.location.search).get('id');
+
+        const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+        const currentLang = () => localStorage.getItem('maissonLang') || 'tr';
+        const refreshLanguage = () => {
+            if (typeof window.applyLanguage === 'function') window.applyLanguage(currentLang());
+        };
+        const getTypeLabels = (type) => {
+            if (typeof window.maissonCategoryLabels === 'function') return window.maissonCategoryLabels(type);
+            return { tr: 'Koleksiyon', en: 'Collection', ar: 'المجموعة' };
+        };
+
+        function renderNotFound() {
+            if (!container) return;
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span class="section-kicker">MAISSON</span>
+                    <h2 data-tr="Ürün bulunamadı" data-en="Product not found" data-ar="المنتج غير موجود">Ürün bulunamadı</h2>
+                    <p data-tr="Seçtiğiniz ürün kaldırılmış olabilir veya bağlantı hatalı." data-en="The product may have been removed or the link is incorrect." data-ar="قد يكون المنتج قد حُذف أو الرابط غير صحيح.">Seçtiğiniz ürün kaldırılmış olabilir veya bağlantı hatalı.</p>
+                    <a class="btn" href="index.html">
+                        <span data-tr="Ana Sayfaya Dön" data-en="Back to Home" data-ar="العودة إلى الرئيسية">Ana Sayfaya Dön</span>
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>`;
+            container.setAttribute('aria-busy', 'false');
+            refreshLanguage();
+        }
+
+        function renderProduct(product) {
+            if (!container) return;
+
+            const labels = getTypeLabels(product.category);
+            const categoryLink = product.category
+                ? `kategori.html?type=${encodeURIComponent(product.category)}`
+                : 'index.html#categories-section';
+            const images = product.images && product.images.length
+                ? product.images
+                : (product.image ? [product.image] : ['logo.png']);
+            const stockEntries = Object.entries(product.stock || {});
+            const inStock = stockEntries.some(([, quantity]) => Number(quantity) > 0);
+
+            const stockStatus = stockEntries.length
+                ? `<div class="product-stock ${inStock ? 'is-in' : 'is-out'}">
+                       <span class="stock-dot" aria-hidden="true"></span>
+                       <span data-tr="${inStock ? 'Stokta' : 'Tükendi'}" data-en="${inStock ? 'In stock' : 'Out of stock'}" data-ar="${inStock ? 'متوفر' : 'غير متوفر'}">${inStock ? 'Stokta' : 'Tükendi'}</span>
+                   </div>`
+                : '';
+
+            const sizeArea = stockEntries.length
+                ? `<div class="size-area">
+                       <span class="size-label" data-tr="Beden Seçin" data-en="Select Size" data-ar="اختر المقاس">Beden Seçin</span>
+                       <div class="size-buttons">
+                           ${stockEntries.map(([size, quantity]) => {
+                               const out = Number(quantity) <= 0;
+                               return `<button type="button" class="size-btn${out ? ' out-of-stock' : ''}" ${out ? 'disabled' : ''} data-size="${escapeHtml(size)}">${escapeHtml(size)}</button>`;
+                           }).join('')}
+                       </div>
+                   </div>`
+                : '';
+
+            const thumbnails = images.length > 1
+                ? `<div class="thumbnail-list">
+                       ${images.map((image, index) => `
+                           <button type="button" class="thumbnail ${index === 0 ? 'active' : ''}" data-src="${escapeHtml(image)}" aria-label="Görsel ${index + 1}">
+                               <img src="${escapeHtml(image)}" alt="" loading="lazy">
+                           </button>`).join('')}
+                   </div>`
+                : '';
+
+            container.innerHTML = `
+                <div class="product-shell">
+                    <nav class="breadcrumbs" aria-label="Gezinme">
+                        <a href="index.html" data-tr="Ana Sayfa" data-en="Home" data-ar="الرئيسية">Ana Sayfa</a>
+                        <span aria-hidden="true">/</span>
+                        <a href="${categoryLink}" data-tr="${labels.tr}" data-en="${labels.en}" data-ar="${labels.ar}">${labels.tr}</a>
+                        <span aria-hidden="true">/</span>
+                        <span class="breadcrumb-current">${escapeHtml(product.name || 'Maisson')}</span>
+                    </nav>
+
+                    <div class="product-detail-grid">
+                        <div class="product-gallery">
+                            <div class="product-image-large">
+                                <img src="${escapeHtml(images[0])}" alt="${escapeHtml(product.name || 'Maisson ürünü')}" id="mainProductImage">
+                            </div>
+                            ${thumbnails}
+                        </div>
+
+                        <div class="product-details">
+                            <span class="product-kicker" data-tr="${labels.tr}" data-en="${labels.en}" data-ar="${labels.ar}">${labels.tr}</span>
+                            <h1>${escapeHtml(product.name || 'Maisson')}</h1>
+                            <div class="product-price-large">${escapeHtml(product.price ?? '')} TL</div>
+                            ${stockStatus}
+                            ${sizeArea}
+
+                            <div class="product-contact">
+                                <span class="section-kicker" data-tr="Sipariş ve Bilgi" data-en="Orders and Information" data-ar="الطلبات والمعلومات">Sipariş ve Bilgi</span>
+                                <p data-tr="Bu ürün için sipariş ve beden bilgisi almak üzere bize ulaşın." data-en="Contact us for orders and size information." data-ar="تواصل معنا للطلب ومعرفة المقاسات.">Bu ürün için sipariş ve beden bilgisi almak üzere bize ulaşın.</p>
+                                <div class="product-contact-links">
+                                    <a href="tel:05412534372">0541 253 43 72</a>
+                                    <a href="mailto:scnshop.2026@gmail.com">scnshop.2026@gmail.com</a>
+                                    <a href="https://www.instagram.com/scnmaisson" target="_blank" rel="noopener">Instagram</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+
+            container.setAttribute('aria-busy', 'false');
+            document.title = `${product.name || 'Ürün'} | MAISSON`;
+
+            const mainImage = document.getElementById('mainProductImage');
+            container.querySelectorAll('.thumbnail').forEach(function (thumbnail) {
+                thumbnail.addEventListener('click', function () {
+                    if (mainImage) mainImage.src = thumbnail.dataset.src;
+                    container.querySelectorAll('.thumbnail').forEach((item) => item.classList.remove('active'));
+                    thumbnail.classList.add('active');
+                });
+            });
+
+            container.querySelectorAll('.size-btn').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    if (button.disabled) return;
+                    container.querySelectorAll('.size-btn').forEach((item) => item.classList.remove('active'));
+                    button.classList.add('active');
+                });
+            });
+
+            refreshLanguage();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!container) return;
+
+            if (!db || !productId) {
+                renderNotFound();
+                return;
+            }
 
             const productRef = dbRef(db, 'products/' + productId);
-            dbOnValue(productRef, (snapshot) => {
+            dbOnValue(productRef, function (snapshot) {
                 const product = snapshot.val();
-                const container = document.getElementById('productDetailContainer');
-                if (!product) { container.innerHTML = '<h2>Ürün bulunamadı.</h2>'; return; }
-
-                let allImages = product.images || [product.image];
-                let thumbnailsHTML = allImages.map((img, index) => 
-                    `<img src="${img}" class="${index === 0 ? 'active' : ''}" onclick="changeMainImage(this, '${img}')">`
-                ).join('');
-
-                let sizeButtonsHTML = '';
-                if (product.stock) {
-                    Object.entries(product.stock).forEach(([size, qty]) => {
-                        const isOut = qty === 0 ? 'out-of-stock' : '';
-                        sizeButtonsHTML += `<button class="size-btn ${isOut}" ${qty === 0 ? 'disabled' : ''} onclick="selectSize(this)">${size}</button>`;
-                    });
+                if (!product) {
+                    renderNotFound();
+                    return;
                 }
-
-                container.innerHTML = `
-                    <div class="product-gallery">
-                        <div class="product-image-large"><img src="${allImages[0]}" id="mainProductImage"></div>
-                        <div class="thumbnail-list">${thumbnailsHTML}</div>
-                    </div>
-                    <div class="product-details">
-                        <h1>${product.name}</h1>
-                        <div class="product-price-large">${product.price} TL</div>
-                        <div class="size-buttons">${sizeButtonsHTML}</div>
-                    </div>
-                `;
+                renderProduct(product);
             });
         });
-
-        window.changeMainImage = function(thumb, src) {
-            document.getElementById('mainProductImage').src = src;
-            document.querySelectorAll('.thumbnail-list img').forEach(img => img.classList.remove('active'));
-            thumb.classList.add('active');
-        };
-        window.selectSize = function(btn) {
-            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        };
     </script>
 </body>
 </html>

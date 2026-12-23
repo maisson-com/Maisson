@@ -4,60 +4,126 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAISSON | Premium Erkek Giyim</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600&family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6">
+    <meta name="description" content="MAISSON — özenle dokunan premium erkek giyim. Sweatshirt ve zamansız temel parçalar; Batman merkez.">
+    <meta name="theme-color" content="#080809">
+    <meta property="og:title" content="MAISSON | Premium Erkek Giyim">
+    <meta property="og:description" content="Özenle dokundu, kaliteyle sunuldu. Maisson erkek giyim koleksiyonunu keşfedin.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.maisson.com.tr/">
+    <meta property="og:image" content="https://www.maisson.com.tr/assets/hero-poster.jpg">
+    <script src="preloader.js?v=1"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=1">
     <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
+    <a class="skip-link" href="#main">İçeriğe geç</a>
+
     <header>
         <div class="header-left">
-            <a href="index.html" class="logo"><img src="logo.png" alt="Maisson Logo"></a>
-            <nav>
+            <a href="index.html" class="logo" aria-label="MAISSON — Ana Sayfa">
+                <img src="logo.png" alt="MAISSON" width="60" height="60">
+            </a>
+            <nav id="site-nav" aria-label="Ana menü">
                 <ul>
                     <li><a href="index.html" class="active" data-tr="Ana Sayfa" data-en="Home" data-ar="الرئيسية">Ana Sayfa</a></li>
                     <li><a href="#categories-section" data-tr="Koleksiyonlar" data-en="Collections" data-ar="المجموعات">Koleksiyonlar</a></li>
+                    <li><a href="hakkimizda.html" data-tr="Hakkımızda" data-en="About Us" data-ar="من نحن">Hakkımızda</a></li>
+                    <li><a href="kvkk.html" data-tr="KVKK &amp; Çerezler" data-en="KVKK &amp; Cookies" data-ar="KVKK وملفات تعريف الارتباط">KVKK &amp; Çerezler</a></li>
                 </ul>
             </nav>
         </div>
-        <div class="search-center">
+
+        <form class="search-center" action="index.html#products" method="get" role="search" aria-label="Ürün arama" data-aria-tr="Ürün arama" data-aria-en="Product search" data-aria-ar="بحث المنتجات">
             <div class="trendyol-search-bar">
-                <span class="search-icon">🔍</span>
-                <input type="text" placeholder="Ürün, kategori veya marka ara..." autocomplete="off">
+                <button type="submit" class="search-icon" aria-label="Ara" data-aria-tr="Ara" data-aria-en="Search" data-aria-ar="بحث"></button>
+                <input type="search" id="siteSearch" name="q" placeholder="Ürün ara..." autocomplete="off"
+                       aria-label="Ürün ara" data-aria-tr="Ürün ara" data-aria-en="Search products" data-aria-ar="ابحث عن المنتجات"
+                       data-placeholder-tr="Ürün ara..." data-placeholder-en="Search products..." data-placeholder-ar="ابحث عن المنتجات...">
+                <button type="button" class="search-clear" aria-label="Aramayı temizle" data-aria-tr="Aramayı temizle" data-aria-en="Clear search" data-aria-ar="مسح البحث" hidden>×</button>
             </div>
-        </div>
+        </form>
+
         <div class="header-right">
-            <div class="lang-selector">
-                <button class="active" onclick="changeLang('tr', this)">TR</button>
-                <button onclick="changeLang('en', this)">EN</button>
-                <button onclick="changeLang('ar', this)">AR</button>
+            <div class="lang-selector" role="group" aria-label="Dil seçimi" data-aria-tr="Dil seçimi" data-aria-en="Language selection" data-aria-ar="اختيار اللغة">
+                <button type="button" class="active" aria-pressed="true" onclick="changeLang('tr', this)">TR</button>
+                <button type="button" aria-pressed="false" onclick="changeLang('en', this)">EN</button>
+                <button type="button" aria-pressed="false" onclick="changeLang('ar', this)">AR</button>
             </div>
-            <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">🌙</span></button>
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Temayı değiştir" data-aria-tr="Temayı değiştir" data-aria-en="Toggle theme" data-aria-ar="تبديل المظهر">
+                <span id="themeIcon">🌙</span>
+            </button>
+            <button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span>
+            </button>
             <div id="adminBtnContainer"></div>
         </div>
     </header>
 
-    <section class="hero hero-video">
-        <iframe src="https://streamable.com/e/yyohek?autoplay=1&muted=1&loop=1&nocontrols=1" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;"></iframe>
-        <div class="hero-video-overlay"></div>
-        <div class="hero-content">
-            <h1>MAISSON</h1>
-            <p data-tr="Özenle Dokundu, Kaliteyle Sunuldu" data-en="Woven with Care, Presented with Quality" data-ar="منسوج بعناية، ومقدم بجودة عالية">Özenle Dokundu, Kaliteyle Sunuldu</p>
-        </div>
-    </section>
+    <main id="main" tabindex="-1">
+        <section class="hero hero-video" aria-label="MAISSON tanıtım">
+            <iframe class="hero-video-frame"
+                    src="https://streamable.com/e/yyohek?autoplay=1&amp;muted=1&amp;loop=1&amp;nocontrols=1"
+                    title="MAISSON tanıtım filmi"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen></iframe>
+            <div class="hero-video-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+                <span class="hero-kicker" data-tr="Premium Erkek Giyim" data-en="Premium Menswear" data-ar="أزياء رجالية فاخرة">Premium Erkek Giyim</span>
+                <h1>MAISSON</h1>
+                <span class="hero-rule" aria-hidden="true"></span>
+                <p data-tr="Özenle Dokundu, Kaliteyle Sunuldu" data-en="Woven with Care, Presented with Quality" data-ar="منسوج بعناية، ومقدم بجودة عالية">Özenle Dokundu, Kaliteyle Sunuldu</p>
+                <a class="hero-cta" href="#categories-section">
+                    <span data-tr="Koleksiyonu Keşfet" data-en="Explore the Collection" data-ar="اكتشف المجموعة">Koleksiyonu Keşfet</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+            <span class="hero-scroll" aria-hidden="true"></span>
+        </section>
 
-    <section class="category-section" id="categories-section">
-        <div class="section-header">
-            <h2 class="section-title" data-tr="KATEGORİLER" data-en="CATEGORIES" data-ar="الفئات">KATEGORİLER</h2>
-        </div>
-        <div class="category-grid" id="dynamicCategories"></div>
-    </section>
+        <section class="category-section" id="categories-section" aria-labelledby="collections-title">
+            <div class="section-header">
+                <span class="section-kicker" data-tr="Seçki" data-en="Curated" data-ar="مختارات">Seçki</span>
+                <h2 class="section-title" id="collections-title" data-tr="Koleksiyonlar" data-en="Collections" data-ar="المجموعات">Koleksiyonlar</h2>
+                <p class="section-subtitle" data-tr="Zamansız parçalar, ölçülü detaylar." data-en="Timeless pieces, considered details." data-ar="قطع خالدة وتفاصيل مدروسة.">Zamansız parçalar, ölçülü detaylar.</p>
+            </div>
+            <div class="category-grid" id="dynamicCategories" aria-live="polite"></div>
+        </section>
 
-    <section class="shop-layout">
-        <div class="product-area" style="width:100%;">
-            <h2 class="section-title" style="text-align:center; margin-bottom:40px;" data-tr="ÖNE ÇIKAN ÜRÜNLER" data-en="FEATURED PRODUCTS" data-ar="المنتجات المميزة">ÖNE ÇIKAN ÜRÜNLER</h2>
-            <div class="product-grid" id="dynamicProducts"></div>
-        </div>
-    </section>
+        <section class="story-section" aria-labelledby="story-title">
+            <div class="story-inner">
+                <div class="story-media">
+                    <img src="assets/maisson-sweat-detail.jpg"
+                         alt="Maisson sweatshirt kumaş ve logo detayları"
+                         data-alt-tr="Maisson sweatshirt kumaş ve logo detayları"
+                         data-alt-en="Maisson sweatshirt fabric and logo details"
+                         data-alt-ar="تفاصيل قماش وشعار سويت شيرت مايسون"
+                         loading="lazy" decoding="async">
+                </div>
+                <div class="story-content">
+                    <span class="section-kicker">MAISSON</span>
+                    <h2 class="story-title" id="story-title" data-tr="Detaylarda Saklı Kalite" data-en="Quality in Every Detail" data-ar="الجودة في كل التفاصيل">Detaylarda Saklı Kalite</h2>
+                    <p data-tr="Kendi üretimimizde, özenle seçilmiş kumaşlarla tasarlanan her parça Maisson imzasını taşır." data-en="Every piece, designed in our own production with carefully selected fabrics, bears the Maisson signature." data-ar="كل قطعة تُصمم في إنتاجنا الخاص بأقمشة مختارة بعناية تحمل توقيع مايسون.">Kendi üretimimizde, özenle seçilmiş kumaşlarla tasarlanan her parça Maisson imzasını taşır.</p>
+                    <a class="btn" href="hakkimizda.html">
+                        <span data-tr="Hikâyemizi Keşfet" data-en="Discover Our Story" data-ar="اكتشف قصتنا">Hikâyemizi Keşfet</span>
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-section" id="products" aria-labelledby="featured-title">
+            <div class="section-header">
+                <span class="section-kicker" data-tr="Sezon" data-en="Season" data-ar="الموسم">Sezon</span>
+                <h2 class="section-title" id="featured-title" data-tr="Öne Çıkan Ürünler" data-en="Featured Products" data-ar="المنتجات المميزة">Öne Çıkan Ürünler</h2>
+                <p class="section-subtitle" data-tr="Maisson imzası taşıyan seçkin parçalar." data-en="Distinctive pieces bearing the Maisson signature." data-ar="قطع مميزة تحمل توقيع مايسون.">Maisson imzası taşıyan seçkin parçalar.</p>
+            </div>
+            <div class="product-grid" id="dynamicProducts" aria-live="polite"></div>
+            <p class="search-empty" id="searchEmpty" hidden data-tr="Aramanızla eşleşen ürün bulunamadı." data-en="No products match your search." data-ar="لا توجد منتجات تطابق بحثك.">Aramanızla eşleşen ürün bulunamadı.</p>
+        </section>
+    </main>
 
     <footer>
         <div class="footer-container">
@@ -76,8 +142,7 @@
             <div class="footer-links-col">
                 <h4 data-tr="SOSYAL MEDYA" data-en="SOCIAL MEDIA" data-ar="وسائل التواصل الاجتماعي">SOSYAL MEDYA</h4>
                 <ul>
-                    <li><a href="https://www.instagram.com/scnmaisson" target="_blank">Instagram</a></li>
-                    <li><a href="#" target="_blank">TikTok</a></li>
+                    <li><a href="https://www.instagram.com/scnmaisson" target="_blank" rel="noopener">Instagram</a></li>
                 </ul>
             </div>
             <div class="footer-links-col">
@@ -95,11 +160,11 @@
 
     <script type="module" src="dil.js"></script>
     <script type="module">
-        (function() {
+        (function () {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('admin') === '1') sessionStorage.setItem('maissonAdminMode', 'true');
             if (sessionStorage.getItem('maissonAdminMode') === 'true') {
-                document.addEventListener('DOMContentLoaded', function() {
+                document.addEventListener('DOMContentLoaded', function () {
                     const container = document.getElementById('adminBtnContainer');
                     if (container) container.innerHTML = '<a href="admin.html" class="admin-btn">🔧 <span>Yöneticiye Dön</span></a>';
                 });
@@ -110,43 +175,192 @@
         const dbRef = window.firebaseRef;
         const dbOnValue = window.firebaseOnValue;
 
-        document.addEventListener('DOMContentLoaded', function() {
-            if (!db) return;
-            const collectionsRef = dbRef(db, 'collections');
-            dbOnValue(collectionsRef, (snapshot) => {
-                const data = snapshot.val();
-                const grid = document.getElementById('dynamicCategories');
-                if (!data) { grid.innerHTML = '<p style="text-align:center; width:100%;">Henüz koleksiyon yok.</p>'; return; }
-                const collections = Object.keys(data).map(key => ({ id: key, ...data[key] }));
-                grid.innerHTML = collections.map(c => `
-                    <a href="kategori.html?type=${c.type}" class="category-card">
-                        <img src="${c.image}" alt="${c.name}">
-                        <div class="category-info"><h3>${c.name}</h3></div>
-                    </a>
-                `).join('');
+        const categoryGrid = document.getElementById('dynamicCategories');
+        const productGrid = document.getElementById('dynamicProducts');
+        const searchEmpty = document.getElementById('searchEmpty');
+        const searchForm = document.querySelector('form.search-center');
+        const searchInput = document.getElementById('siteSearch');
+
+        const CATEGORY_IMAGE_OVERRIDES = {
+            sweat: 'assets/maisson-sweat-collection.jpg'
+        };
+
+        const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+
+        const currentLang = () => localStorage.getItem('maissonLang') || 'tr';
+        const refreshLanguage = () => {
+            if (typeof window.applyLanguage === 'function') window.applyLanguage(currentLang());
+        };
+
+        const normalize = (value) => String(value ?? '').toLocaleLowerCase('tr').trim();
+
+        let allProducts = [];
+        let productsLoaded = false;
+        let currentQuery = '';
+
+        function emptyNote(tr, en, ar) {
+            return `<p class="empty-note" data-tr="${escapeHtml(tr)}" data-en="${escapeHtml(en)}" data-ar="${escapeHtml(ar)}">${escapeHtml(tr)}</p>`;
+        }
+
+        function typeLabels(type) {
+            if (typeof window.maissonCategoryLabels === 'function') return window.maissonCategoryLabels(type);
+            return { tr: 'Koleksiyon', en: 'Collection', ar: 'المجموعة' };
+        }
+
+        function productCard(product) {
+            const link = `urun-detay.html?id=${encodeURIComponent(product.id)}`;
+            const images = product.images || (product.image ? [product.image] : []);
+            const cover = images[0] || 'logo.png';
+            return `
+                <a class="product-card" href="${link}">
+                    <div class="product-media">
+                        <img src="${escapeHtml(cover)}" alt="${escapeHtml(product.name || 'Maisson ürünü')}" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-info">
+                        <h4>${escapeHtml(product.name || 'Maisson')}</h4>
+                        <div class="price">${escapeHtml(product.price ?? '')} TL</div>
+                        <span class="product-link">
+                            <span data-tr="Detayları Gör" data-en="View Details" data-ar="عرض التفاصيل">Detayları Gör</span>
+                            <span class="arrow" aria-hidden="true">→</span>
+                        </span>
+                    </div>
+                </a>`;
+        }
+
+        function renderProducts() {
+            if (!productGrid || !productsLoaded) return;
+
+            const query = normalize(currentQuery);
+            let list;
+
+            if (query) {
+                list = allProducts.filter((product) =>
+                    normalize(`${product.name || ''} ${product.category || ''}`).includes(query)
+                );
+            } else {
+                list = allProducts.slice(0, 8);
+            }
+
+            if (!allProducts.length) {
+                productGrid.innerHTML = emptyNote('Henüz ürün yok.', 'No products yet.', 'لا توجد منتجات بعد.');
+                if (searchEmpty) searchEmpty.hidden = true;
+                refreshLanguage();
+                return;
+            }
+
+            productGrid.innerHTML = list.map(productCard).join('');
+            if (searchEmpty) searchEmpty.hidden = !(query && list.length === 0);
+            refreshLanguage();
+        }
+
+        function renderCollections() {
+            if (!categoryGrid) return;
+
+            const collections = Object.keys(window.__maissonCollections || {}).map((key) => ({ id: key, ...window.__maissonCollections[key] }));
+            categoryGrid.dataset.count = String(collections.length);
+
+            if (!collections.length) {
+                categoryGrid.innerHTML = emptyNote('Henüz koleksiyon yok.', 'No collections yet.', 'لا توجد مجموعات بعد.');
+                refreshLanguage();
+                return;
+            }
+
+            categoryGrid.innerHTML = collections.map((collection, index) => {
+                const labels = typeLabels(collection.type);
+                const link = collection.type
+                    ? `kategori.html?type=${encodeURIComponent(collection.type)}`
+                    : 'kategori.html';
+                const image = CATEGORY_IMAGE_OVERRIDES[collection.type] || collection.image || 'logo.png';
+
+                return `
+                    <a class="category-card" href="${link}">
+                        <div class="category-media">
+                            <img src="${escapeHtml(image)}" alt="${escapeHtml(collection.name || 'Maisson koleksiyonu')}" loading="lazy" decoding="async">
+                        </div>
+                        <div class="category-info">
+                            <span class="category-index" data-tr="${escapeHtml(labels.tr)}" data-en="${escapeHtml(labels.en)}" data-ar="${escapeHtml(labels.ar)}">${escapeHtml(labels.tr)}</span>
+                            <h3>${escapeHtml(collection.name || 'Maisson')}</h3>
+                            <span class="category-cta">
+                                <span data-tr="Koleksiyonu Keşfet" data-en="Explore Collection" data-ar="اكتشف المجموعة">Koleksiyonu Keşfet</span>
+                                <span class="arrow" aria-hidden="true">→</span>
+                            </span>
+                        </div>
+                    </a>`;
+            }).join('');
+            refreshLanguage();
+        }
+
+        function readInitialSearch() {
+            if (!searchInput) return;
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q') || '';
+            if (query) {
+                searchInput.value = query;
+                currentQuery = query;
+                searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        }
+
+        function bindSearch() {
+            if (!searchInput) return;
+
+            searchInput.addEventListener('input', function () {
+                currentQuery = searchInput.value;
+                renderProducts();
+
+                if (!searchInput.value.trim()) {
+                    const url = new URL(window.location.href);
+                    if (url.searchParams.has('q')) {
+                        url.searchParams.delete('q');
+                        window.history.replaceState(null, '', url);
+                    }
+                }
             });
 
-            const productsRef = dbRef(db, 'products');
-            dbOnValue(productsRef, (snapshot) => {
-                const data = snapshot.val();
-                const grid = document.getElementById('dynamicProducts');
-                if (!data) { grid.innerHTML = '<p style="text-align:center; width:100%;">Henüz ürün yok.</p>'; return; }
-                const products = Object.keys(data).map(key => ({ id: key, ...data[key] }));
-                grid.innerHTML = products.slice(0, 8).map(p => {
-                    const link = `urun-detay.html?id=${p.id}`;
-                    const coverImage = p.images ? p.images[0] : p.image;
-                    return `
-                        <div class="product-card" onclick="window.location.href='${link}'" style="cursor:pointer;">
-                            <img src="${coverImage}" alt="${p.name}">
-                            <div class="product-info">
-                                <h4>${p.name}</h4>
-                                <div class="price">${p.price} TL</div>
-                                <a href="${link}" class="product-link">Detayları Gör</a>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            });
+            if (searchForm) {
+                searchForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    currentQuery = searchInput.value;
+                    renderProducts();
+
+                    const section = document.getElementById('products');
+                    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    const url = new URL(window.location.href);
+                    const value = searchInput.value.trim();
+                    if (value) url.searchParams.set('q', value);
+                    else url.searchParams.delete('q');
+                    window.history.replaceState(null, '', url);
+                });
+            }
+
+            readInitialSearch();
+        }
+
+        bindSearch();
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!db) return;
+
+            if (categoryGrid) {
+                const collectionsRef = dbRef(db, 'collections');
+                dbOnValue(collectionsRef, function (snapshot) {
+                    window.__maissonCollections = snapshot.val() || {};
+                    renderCollections();
+                });
+            }
+
+            if (productGrid) {
+                const productsRef = dbRef(db, 'products');
+                dbOnValue(productsRef, function (snapshot) {
+                    const data = snapshot.val();
+                    allProducts = data ? Object.keys(data).map((key) => ({ id: key, ...data[key] })) : [];
+                    productsLoaded = true;
+                    renderProducts();
+                });
+            }
         });
     </script>
 </body>

@@ -3,37 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kategori | MAISSON</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600&family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6">
+    <title>Koleksiyon | MAISSON</title>
+    <meta name="description" content="MAISSON koleksiyonlarını keşfedin. Özenle seçilmiş kumaşlardan üretilen sweatshirt ve temel erkek giyim parçaları.">
+    <meta name="theme-color" content="#080809">
+    <script src="preloader.js?v=1"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=1">
     <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
+    <a class="skip-link" href="#main">İçeriğe geç</a>
+
     <header>
         <div class="header-left">
-            <a href="index.html" class="logo"><img src="logo.png" alt="Maisson Logo"></a>
-            <nav><ul><li><a href="index.html">Ana Sayfa</a></li></ul></nav>
+            <a href="index.html" class="logo" aria-label="MAISSON — Ana Sayfa">
+                <img src="logo.png" alt="MAISSON" width="60" height="60">
+            </a>
+            <nav id="site-nav" aria-label="Ana menü">
+                <ul>
+                    <li><a href="index.html" data-tr="Ana Sayfa" data-en="Home" data-ar="الرئيسية">Ana Sayfa</a></li>
+                    <li><a href="index.html#categories-section" class="active" data-tr="Koleksiyonlar" data-en="Collections" data-ar="المجموعات">Koleksiyonlar</a></li>
+                    <li><a href="hakkimizda.html" data-tr="Hakkımızda" data-en="About Us" data-ar="من نحن">Hakkımızda</a></li>
+                    <li><a href="kvkk.html" data-tr="KVKK &amp; Çerezler" data-en="KVKK &amp; Cookies" data-ar="KVKK وملفات تعريف الارتباط">KVKK &amp; Çerezler</a></li>
+                </ul>
+            </nav>
         </div>
-        <div class="header-right">
-            <div class="lang-selector">
-                <button class="active" onclick="changeLang('tr', this)">TR</button>
-                <button onclick="changeLang('en', this)">EN</button>
-                <button onclick="changeLang('ar', this)">AR</button>
+
+        <form class="search-center" action="index.html#products" method="get" role="search" aria-label="Ürün arama" data-aria-tr="Ürün arama" data-aria-en="Product search" data-aria-ar="بحث المنتجات">
+            <div class="trendyol-search-bar">
+                <button type="submit" class="search-icon" aria-label="Ara" data-aria-tr="Ara" data-aria-en="Search" data-aria-ar="بحث"></button>
+                <input type="search" id="siteSearch" name="q" placeholder="Ürün ara..." autocomplete="off"
+                       aria-label="Ürün ara" data-aria-tr="Ürün ara" data-aria-en="Search products" data-aria-ar="ابحث عن المنتجات"
+                       data-placeholder-tr="Ürün ara..." data-placeholder-en="Search products..." data-placeholder-ar="ابحث عن المنتجات...">
+                <button type="button" class="search-clear" aria-label="Aramayı temizle" data-aria-tr="Aramayı temizle" data-aria-en="Clear search" data-aria-ar="مسح البحث" hidden>×</button>
             </div>
-            <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">🌙</span></button>
+        </form>
+
+        <div class="header-right">
+            <div class="lang-selector" role="group" aria-label="Dil seçimi" data-aria-tr="Dil seçimi" data-aria-en="Language selection" data-aria-ar="اختيار اللغة">
+                <button type="button" class="active" aria-pressed="true" onclick="changeLang('tr', this)">TR</button>
+                <button type="button" aria-pressed="false" onclick="changeLang('en', this)">EN</button>
+                <button type="button" aria-pressed="false" onclick="changeLang('ar', this)">AR</button>
+            </div>
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Temayı değiştir" data-aria-tr="Temayı değiştir" data-aria-en="Toggle theme" data-aria-ar="تبديل المظهر">
+                <span id="themeIcon">🌙</span>
+            </button>
+            <button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span>
+            </button>
             <div id="adminBtnContainer"></div>
         </div>
     </header>
 
-    <section class="page-hero">
-        <div class="hero-content"><h1 id="categoryTitle">KATEGORİ</h1></div>
-    </section>
+    <main id="main" tabindex="-1">
+        <section class="page-hero" aria-labelledby="categoryTitle">
+            <div class="hero-content">
+                <span class="section-kicker" id="categoryKicker" data-tr="Koleksiyon" data-en="Collection" data-ar="المجموعة">Koleksiyon</span>
+                <h1 id="categoryTitle" data-tr="Koleksiyon" data-en="Collection" data-ar="المجموعة">Koleksiyon</h1>
+                <p data-tr="Özenle seçilmiş parçalar." data-en="Carefully selected pieces." data-ar="قطع مختارة بعناية.">Özenle seçilmiş parçalar.</p>
+            </div>
+        </section>
 
-    <section class="shop-layout">
-        <div class="product-area" style="width:100%;">
-            <div class="product-grid" id="categoryProducts"></div>
-        </div>
-    </section>
+        <section class="product-section" aria-label="Koleksiyon ürünleri">
+            <div class="product-grid" id="categoryProducts" aria-live="polite"></div>
+            <p class="empty-note" id="categoryEmpty" hidden data-tr="Bu koleksiyonda henüz ürün yok." data-en="There are no products in this collection yet." data-ar="لا توجد منتجات في هذه المجموعة بعد.">Bu koleksiyonda henüz ürün yok.</p>
+        </section>
+    </main>
 
     <footer>
         <div class="footer-container">
@@ -52,8 +89,7 @@
             <div class="footer-links-col">
                 <h4 data-tr="SOSYAL MEDYA" data-en="SOCIAL MEDIA" data-ar="وسائل التواصل الاجتماعي">SOSYAL MEDYA</h4>
                 <ul>
-                    <li><a href="https://www.instagram.com/scnmaisson" target="_blank">Instagram</a></li>
-                    <li><a href="#" target="_blank">TikTok</a></li>
+                    <li><a href="https://www.instagram.com/scnmaisson" target="_blank" rel="noopener">Instagram</a></li>
                 </ul>
             </div>
             <div class="footer-links-col">
@@ -71,11 +107,11 @@
 
     <script type="module" src="dil.js"></script>
     <script type="module">
-        (function() {
+        (function () {
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('admin') === '1') sessionStorage.setItem('maissonAdminMode', 'true');
             if (sessionStorage.getItem('maissonAdminMode') === 'true') {
-                document.addEventListener('DOMContentLoaded', function() {
+                document.addEventListener('DOMContentLoaded', function () {
                     const container = document.getElementById('adminBtnContainer');
                     if (container) container.innerHTML = '<a href="admin.html" class="admin-btn">🔧 <span>Yöneticiye Dön</span></a>';
                 });
@@ -86,35 +122,105 @@
         const dbRef = window.firebaseRef;
         const dbOnValue = window.firebaseOnValue;
 
-        document.addEventListener('DOMContentLoaded', function() {
-            const params = new URLSearchParams(window.location.search);
-            const type = params.get('type');
+        const params = new URLSearchParams(window.location.search);
+        const type = params.get('type') || '';
+        const productGrid = document.getElementById('categoryProducts');
+        const categoryEmpty = document.getElementById('categoryEmpty');
+        const categoryTitle = document.getElementById('categoryTitle');
+        const categoryKicker = document.getElementById('categoryKicker');
+
+        const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+        const currentLang = () => localStorage.getItem('maissonLang') || 'tr';
+        const refreshLanguage = () => {
+            if (typeof window.applyLanguage === 'function') window.applyLanguage(currentLang());
+        };
+        const getTypeLabels = (categoryType) => {
+            if (typeof window.maissonCategoryLabels === 'function') return window.maissonCategoryLabels(categoryType);
+            return { tr: 'Koleksiyon', en: 'Collection', ar: 'المجموعة' };
+        };
+
+        function applyCategoryHeading(labels, text) {
+            if (categoryKicker) {
+                categoryKicker.setAttribute('data-tr', labels.tr);
+                categoryKicker.setAttribute('data-en', labels.en);
+                categoryKicker.setAttribute('data-ar', labels.ar);
+                categoryKicker.textContent = text;
+            }
+        }
+
+        function productCard(product) {
+            const link = `urun-detay.html?id=${encodeURIComponent(product.id)}`;
+            const images = product.images || (product.image ? [product.image] : []);
+            const cover = images[0] || 'logo.png';
+
+            return `
+                <a class="product-card" href="${link}">
+                    <div class="product-media">
+                        <img src="${escapeHtml(cover)}" alt="${escapeHtml(product.name || 'Maisson ürünü')}" loading="lazy" decoding="async">
+                    </div>
+                    <div class="product-info">
+                        <h4>${escapeHtml(product.name || 'Maisson')}</h4>
+                        <div class="price">${escapeHtml(product.price ?? '')} TL</div>
+                        <span class="product-link">
+                            <span data-tr="Detayları Gör" data-en="View Details" data-ar="عرض التفاصيل">Detayları Gör</span>
+                            <span class="arrow" aria-hidden="true">→</span>
+                        </span>
+                    </div>
+                </a>`;
+        }
+
+        const labels = getTypeLabels(type);
+        applyCategoryHeading(labels, labels[currentLang()] || labels.tr);
+
+        if (!type) {
+            if (categoryTitle) {
+                categoryTitle.setAttribute('data-tr', 'Tüm Ürünler');
+                categoryTitle.setAttribute('data-en', 'All Products');
+                categoryTitle.setAttribute('data-ar', 'جميع المنتجات');
+            }
+            applyCategoryHeading({ tr: 'Mağaza', en: 'Shop', ar: 'المتجر' }, '');
+            document.title = 'Tüm Ürünler | MAISSON';
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
             if (!db) return;
 
-            const productsRef = dbRef(db, 'products');
-            dbOnValue(productsRef, (snapshot) => {
-                const data = snapshot.val();
-                const grid = document.getElementById('categoryProducts');
-                if (!data) { grid.innerHTML = '<p>Bu kategoride ürün yok.</p>'; return; }
-                const products = Object.keys(data).map(key => ({ id: key, ...data[key] }));
-                const filtered = products.filter(p => p.category === type);
+            const collectionsRef = dbRef(db, 'collections');
+            dbOnValue(collectionsRef, function (snapshot) {
+                const data = snapshot.val() || {};
+                const match = Object.keys(data)
+                    .map((key) => ({ id: key, ...data[key] }))
+                    .find((collection) => collection.type === type);
 
-                if (filtered.length === 0) { grid.innerHTML = '<p style="text-align:center; width:100%;">Bu kategoride ürün yok.</p>'; return; }
-                grid.innerHTML = filtered.map(p => {
-                    const link = `urun-detay.html?id=${p.id}`;
-                    const coverImage = p.images ? p.images[0] : p.image;
-                    return `
-                        <div class="product-card" onclick="window.location.href='${link}'" style="cursor:pointer;">
-                            <img src="${coverImage}" alt="${p.name}">
-                            <div class="product-info">
-                                <h4>${p.name}</h4>
-                                <div class="price">${p.price} TL</div>
-                                <a href="${link}" class="product-link">Detayları Gör</a>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                if (match && match.name && categoryTitle) {
+                    categoryTitle.textContent = match.name;
+                    categoryTitle.removeAttribute('data-tr');
+                    categoryTitle.removeAttribute('data-en');
+                    categoryTitle.removeAttribute('data-ar');
+
+                    const titleLabels = getTypeLabels(type);
+                    const titleName = match.name.toLocaleLowerCase('tr') === 'maisson'
+                        ? titleLabels.tr
+                        : match.name;
+                    document.title = `${titleName} | MAISSON`;
+                }
             });
+
+            if (productGrid) {
+                const productsRef = dbRef(db, 'products');
+                dbOnValue(productsRef, function (snapshot) {
+                    const data = snapshot.val() || {};
+                    const all = Object.keys(data).map((key) => ({ id: key, ...data[key] }));
+                    const filtered = type ? all.filter((product) => product.category === type) : all;
+
+                    productGrid.innerHTML = filtered.map(productCard).join('');
+
+                    if (categoryEmpty) categoryEmpty.hidden = filtered.length > 0;
+                    refreshLanguage();
+                });
+            }
         });
     </script>
 </body>

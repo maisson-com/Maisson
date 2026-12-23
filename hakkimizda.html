@@ -4,40 +4,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hakkımızda | MAISSON</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600&family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6">
+    <meta name="description" content="MAISSON'un hikâyesi, üretim anlayışı ve değerleri.">
+    <meta name="theme-color" content="#080809">
+    <script src="preloader.js?v=1"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=1">
     <link rel="icon" type="image/png" href="favicon.png">
-    <style>
-        .about-hero { height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat; margin-top: -100px; padding-top: 100px; }
-        .about-content { max-width: 900px; margin: 0 auto; padding: 80px 50px; }
-        .about-section { margin-bottom: 60px; }
-        .about-section h2 { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold); letter-spacing: 3px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); }
-        .about-section p { font-size: 0.95rem; color: var(--light-text); line-height: 2; margin-bottom: 20px; text-align: justify; }
-        body.rtl .about-section p { text-align: right; }
-        @media (max-width: 900px) { .about-content { padding: 60px 20px; } .about-section h2 { font-size: 1.5rem; } }
-    </style>
 </head>
 <body>
-    <header>
+    <a class="skip-link" href="#main">İçeriğe geç</a>
+        <header>
         <div class="header-left">
-            <a href="index.html" class="logo"><img src="logo.png" alt="Maisson Logo"></a>
-            <nav>
+            <a href="index.html" class="logo" aria-label="MAISSON — Ana Sayfa">
+                <img src="logo.png" alt="MAISSON" width="60" height="60">
+            </a>
+            <nav id="site-nav" aria-label="Ana menü">
                 <ul>
                     <li><a href="index.html" data-tr="Ana Sayfa" data-en="Home" data-ar="الرئيسية">Ana Sayfa</a></li>
+                    <li><a href="index.html#categories-section" data-tr="Koleksiyonlar" data-en="Collections" data-ar="المجموعات">Koleksiyonlar</a></li>
                     <li><a href="hakkimizda.html" class="active" data-tr="Hakkımızda" data-en="About Us" data-ar="من نحن">Hakkımızda</a></li>
-                    <li><a href="kvkk.html" data-tr="KVKK & Çerezler" data-en="KVKK & Cookies" data-ar="KVKK وملفات تعريف الارتباط">KVKK & Çerezler</a></li>
+                    <li><a href="kvkk.html" data-tr="KVKK &amp; Çerezler" data-en="KVKK &amp; Cookies" data-ar="KVKK وملفات تعريف الارتباط">KVKK &amp; Çerezler</a></li>
                 </ul>
             </nav>
         </div>
-        <div class="header-right">
-            <div class="lang-selector">
-                <button class="active" onclick="changeLang('tr', this)">TR</button>
-                <button onclick="changeLang('en', this)">EN</button>
-                <button onclick="changeLang('ar', this)">AR</button>
+
+        <form class="search-center" action="index.html#products" method="get" role="search" aria-label="Ürün arama" data-aria-tr="Ürün arama" data-aria-en="Product search" data-aria-ar="بحث المنتجات">
+            <div class="trendyol-search-bar">
+                <button type="submit" class="search-icon" aria-label="Ara" data-aria-tr="Ara" data-aria-en="Search" data-aria-ar="بحث"></button>
+                <input type="search" id="siteSearch" name="q" placeholder="Ürün ara..." autocomplete="off"
+                       aria-label="Ürün ara" data-aria-tr="Ürün ara" data-aria-en="Search products" data-aria-ar="ابحث عن المنتجات"
+                       data-placeholder-tr="Ürün ara..." data-placeholder-en="Search products..." data-placeholder-ar="ابحث عن المنتجات...">
+                <button type="button" class="search-clear" aria-label="Aramayı temizle" data-aria-tr="Aramayı temizle" data-aria-en="Clear search" data-aria-ar="مسح البحث" hidden>×</button>
             </div>
-            <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">🌙</span></button>
+        </form>
+
+        <div class="header-right">
+            <div class="lang-selector" role="group" aria-label="Dil seçimi" data-aria-tr="Dil seçimi" data-aria-en="Language selection" data-aria-ar="اختيار اللغة">
+                <button type="button" class="active" aria-pressed="true" onclick="changeLang('tr', this)">TR</button>
+                <button type="button" aria-pressed="false" onclick="changeLang('en', this)">EN</button>
+                <button type="button" aria-pressed="false" onclick="changeLang('ar', this)">AR</button>
+            </div>
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Temayı değiştir" data-aria-tr="Temayı değiştir" data-aria-en="Toggle theme" data-aria-ar="تبديل المظهر">
+                <span id="themeIcon">🌙</span>
+            </button>
+            <button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span>
+            </button>
         </div>
     </header>
+
+    <main id="main" tabindex="-1">
 
     <section class="about-hero">
         <div class="hero-content">
@@ -63,7 +81,9 @@
         </div>
     </section>
 
-    <footer>
+    </main>
+
+        <footer>
         <div class="footer-container">
             <div class="footer-brand">
                 <a href="index.html" class="footer-logo">MAISSON</a>
@@ -80,8 +100,7 @@
             <div class="footer-links-col">
                 <h4 data-tr="SOSYAL MEDYA" data-en="SOCIAL MEDIA" data-ar="وسائل التواصل الاجتماعي">SOSYAL MEDYA</h4>
                 <ul>
-                    <li><a href="https://www.instagram.com/scnmaisson" target="_blank">Instagram</a></li>
-                    <li><a href="#" target="_blank">TikTok</a></li>
+                    <li><a href="https://www.instagram.com/scnmaisson" target="_blank" rel="noopener">Instagram</a></li>
                 </ul>
             </div>
             <div class="footer-links-col">
