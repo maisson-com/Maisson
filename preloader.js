@@ -1,30 +1,29 @@
 /* =========================================================
    MAISSON — site girişi yükleme ekranı
    - Korkmaz Batman preloader'ının Maisson uyarlaması
-   - Sadece ana sayfa girişinde ve sekme başına bir kez görünür
-   - Diğer sayfalarda yalnızca "girildi" işaretini koyar, perde göstermez
-   - JS kapalıysa görünmez; prefers-reduced-motion'da atlanır
+   - Sadece ana sayfaya girişte, sekme başına bir kez görünür
+   - Kategori / ürün gibi diğer sayfalarda hiç görünmez
+   - "Görüldü" işareti yalnızca perde gerçekten açıldığında yazılır
+   - JS kapalıysa veya prefers-reduced-motion açıksa görünmez
    ========================================================= */
 (function () {
     "use strict";
 
-    var SEEN_KEY = "maissonIntroSeen";
-    var seen = false;
     var isHome = /\/$/.test(window.location.pathname) || /\/index\.html$/i.test(window.location.pathname);
+    if (!isHome) return;
+
+    var SEEN_KEY = "maissonHomeIntroSeen";
+    var seen = false;
 
     try {
         seen = window.sessionStorage.getItem(SEEN_KEY) === "1";
     } catch (e) {}
 
-    // Ana sayfa dışındaki ilk girişlerde de oturumu işaretle:
-    // böylece sonradan ana sayfaya gidilse bile perde tekrar açılmaz.
-    if (!seen) {
-        try { window.sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
-    }
-
-    if (seen || !isHome) return;
+    if (seen) return;
 
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    try { window.sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
 
     var baslangic = Date.now();
     var EN_AZ = 1500;
