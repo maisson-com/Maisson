@@ -1,9 +1,9 @@
 /* =========================================================
    MAISSON — site girişi yükleme ekranı
    - Korkmaz Batman preloader'ının Maisson uyarlaması
-   - Sadece ana sayfaya girişte, sekme başına bir kez görünür
+   - Her ana sayfa açılışında / yenilenmesinde ve ana sayfaya dönüşte çalışır
    - Kategori / ürün gibi diğer sayfalarda hiç görünmez
-   - "Görüldü" işareti yalnızca perde gerçekten açıldığında yazılır
+   - Önce karanlık zeminde yüzdelik halka; tamamlanınca MAISSON logosu ve slogan
    - JS kapalıysa veya prefers-reduced-motion açıksa görünmez
    ========================================================= */
 (function () {
@@ -12,22 +12,12 @@
     var isHome = /\/$/.test(window.location.pathname) || /\/index\.html$/i.test(window.location.pathname);
     if (!isHome) return;
 
-    var SEEN_KEY = "maissonHomeIntroSeen";
-    var seen = false;
-
-    try {
-        seen = window.sessionStorage.getItem(SEEN_KEY) === "1";
-    } catch (e) {}
-
-    if (seen) return;
-
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    try { window.sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
 
     var baslangic = Date.now();
     var EN_AZ = 1500;
     var EN_FAZLA = 5000;
+    var LOGO_BEKLE = 900;
     var CEVRE = 2 * Math.PI * 52;
 
     var dil = "tr";
@@ -67,11 +57,16 @@
         "#msGirisPerde::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;" +
         "background:radial-gradient(circle at center, transparent 35%, rgba(0,0,0,.58) 100%);}" +
         "@keyframes msGlow{from{transform:scale(1);opacity:.7}to{transform:scale(1.14);opacity:1}}" +
-        ".ms-ic{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;" +
-        "gap:24px;padding:0 18px;text-align:center;}" +
-        ".ms-marka{font-family:'Cinzel','Times New Roman',Georgia,serif;font-size:clamp(20px,2.2vw,30px);" +
-        "font-weight:400;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:#e2c692;" +
-        "line-height:1;transform:scale(.94);transform-origin:center center;text-shadow:0 0 30px rgba(201,169,110,.22);}" +
+        ".ms-ic{position:relative;z-index:2;display:grid;place-items:center;padding:0 18px;text-align:center;}" +
+        ".ms-load,.ms-final{grid-area:1 / 1;display:flex;flex-direction:column;align-items:center;" +
+        "justify-content:center;transition:opacity .55s ease,transform .55s ease,visibility .55s ease;}" +
+        ".ms-load{gap:24px;opacity:1;visibility:visible;transform:scale(1);}" +
+        ".ms-final{gap:16px;opacity:0;visibility:hidden;transform:scale(.92);pointer-events:none;}" +
+        "#msGirisPerde.ms-logo .ms-load{opacity:0;visibility:hidden;transform:scale(.94);pointer-events:none;}" +
+        "#msGirisPerde.ms-logo .ms-final{opacity:1;visibility:visible;transform:scale(1);}" +
+        ".ms-marka{font-family:'Cinzel','Times New Roman',Georgia,serif;font-size:clamp(36px,5.2vw,68px);" +
+        "font-weight:400;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#f8f3e8;" +
+        "line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.35),0 0 38px rgba(201,169,110,.2);}" +
         ".ms-halka{position:relative;display:flex;align-items:center;justify-content:center;" +
         "width:clamp(126px,15vw,180px);aspect-ratio:1;}" +
         ".ms-svg{position:absolute;inset:0;width:100%;height:100%;}" +
@@ -90,9 +85,9 @@
         ".ms-noktalar i:nth-child(2){animation-delay:.2s}" +
         ".ms-noktalar i:nth-child(3){animation-delay:.4s}" +
         "@keyframes msNokta{0%,60%,100%{opacity:.25}30%{opacity:1}}" +
-        ".ms-slogan{position:relative;margin-top:0;padding-top:20px;max-width:min(92vw,640px);" +
-        "font-family:'Cinzel','Times New Roman',Georgia,serif;font-size:clamp(13px,1.55vw,19px);" +
-        "font-weight:400;line-height:1.65;letter-spacing:.24em;text-transform:uppercase;text-align:center;" +
+        ".ms-slogan{position:relative;margin-top:0;padding-top:20px;max-width:min(92vw,680px);" +
+        "font-family:'Great Vibes','Tangerine','Allura',cursive;font-size:clamp(20px,2.4vw,32px);" +
+        "font-weight:400;line-height:1.25;letter-spacing:.01em;text-transform:none;text-align:center;" +
         "color:#ecd7ad;-webkit-text-fill-color:transparent;" +
         "background-image:linear-gradient(100deg,#b99356 0%,#f7e4bb 28%,#d8b171 48%,#fff4d8 70%,#c9a96e 100%);" +
         "background-size:220% auto;-webkit-background-clip:text;background-clip:text;" +
@@ -102,7 +97,9 @@
         "@keyframes msShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}" +
         ".ms-ar .ms-alt,.ms-ar .ms-slogan{font-family:'Tajawal','Cairo',system-ui,sans-serif;" +
         "letter-spacing:normal;text-indent:0;}" +
-        "@media (max-width:520px){.ms-ic{gap:20px}.ms-slogan{font-size:12px;letter-spacing:.18em}}" +
+        "@media (max-width:520px){.ms-load{gap:20px}.ms-final{gap:12px}" +
+        ".ms-marka{font-size:clamp(30px,9.5vw,44px);letter-spacing:.16em;text-indent:.16em}" +
+        ".ms-slogan{font-size:clamp(18px,5.4vw,24px);padding-top:16px}}" +
         "@media (prefers-reduced-motion: reduce){#msGirisPerde{display:none}}";
     (document.head || document.documentElement).appendChild(stil);
 
@@ -114,10 +111,19 @@
     var ic = document.createElement("div");
     ic.className = "ms-ic" + (arapca ? " ms-ar" : "");
 
+    var yuklemeKatmani = document.createElement("div");
+    yuklemeKatmani.className = "ms-load";
+
+    var finalKatmani = document.createElement("div");
+    finalKatmani.className = "ms-final";
+
+    ic.appendChild(yuklemeKatmani);
+    ic.appendChild(finalKatmani);
+
     var marka = document.createElement("div");
     marka.className = "ms-marka";
     marka.textContent = "MAISSON";
-    ic.appendChild(marka);
+    finalKatmani.appendChild(marka);
 
     var halka = document.createElement("div");
     halka.className = "ms-halka";
@@ -153,17 +159,17 @@
     yuzde.appendChild(yuzdeIsaret);
     halka.appendChild(yuzde);
 
-    ic.appendChild(halka);
+    yuklemeKatmani.appendChild(halka);
 
     var alt = document.createElement("div");
     alt.className = "ms-alt";
     alt.innerHTML = metin.yukleniyor + '<span class="ms-noktalar"><i>.</i><i>.</i><i>.</i></span>';
-    ic.appendChild(alt);
+    yuklemeKatmani.appendChild(alt);
 
     var sloganEl = document.createElement("div");
     sloganEl.className = "ms-slogan";
     sloganEl.innerHTML = metin.slogan;
-    ic.appendChild(sloganEl);
+    finalKatmani.appendChild(sloganEl);
 
     if (arapca) {
         alt.setAttribute("dir", "rtl");
@@ -179,6 +185,7 @@
     var hazirLoad = false;
     var zorla = false;
     var bitti = false;
+    var logoGosterildi = false;
     var hedef = 0;
     var gosterilen = 0;
 
@@ -230,7 +237,13 @@
         var oran = gosterilen / 100;
         arc.setAttribute("stroke-dashoffset", (CEVRE * (1 - oran)).toFixed(2));
         yuzdeSayi.textContent = String(gosterilen);
-        marka.style.transform = "scale(" + (0.94 + oran * 0.14).toFixed(3) + ")";
+    }
+
+    function gosterLogo() {
+        if (logoGosterildi || bitti) return;
+        logoGosterildi = true;
+        perde.classList.add("ms-logo");
+        setTimeout(bitir, LOGO_BEKLE);
     }
 
     function bitir() {
@@ -259,7 +272,7 @@
             clearInterval(dongu);
             var gecen = Date.now() - baslangic;
             var bekle = Math.max(0, EN_AZ - gecen);
-            setTimeout(bitir, bekle + 150);
+            setTimeout(gosterLogo, bekle + 150);
         }
     }, 65);
 })();
