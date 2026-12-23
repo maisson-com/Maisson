@@ -3,7 +3,8 @@
    - Korkmaz Batman preloader'ının Maisson uyarlaması
    - Her ana sayfa açılışında / yenilenmesinde ve ana sayfaya dönüşte çalışır
    - Kategori / ürün gibi diğer sayfalarda hiç görünmez
-   - Önce karanlık zeminde yüzdelik halka; tamamlanınca MAISSON logosu ve slogan
+   - Karanlık zeminde yüzdelik halka; halkanın merkezinde Maisson logosu
+   - Logo yükleniyormuş gibi parlaklaşır; slogan halkanın altında görünür
    - JS kapalıysa veya prefers-reduced-motion açıksa görünmez
    ========================================================= */
 (function () {
@@ -15,9 +16,9 @@
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     var baslangic = Date.now();
-    var EN_AZ = 1500;
+    var EN_AZ = 2800;
     var EN_FAZLA = 5000;
-    var LOGO_BEKLE = 900;
+    var BITIS_BEKLE = 300;
     var CEVRE = 2 * Math.PI * 52;
 
     var dil = "tr";
@@ -57,16 +58,9 @@
         "#msGirisPerde::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;" +
         "background:radial-gradient(circle at center, transparent 35%, rgba(0,0,0,.58) 100%);}" +
         "@keyframes msGlow{from{transform:scale(1);opacity:.7}to{transform:scale(1.14);opacity:1}}" +
-        ".ms-ic{position:relative;z-index:2;display:grid;place-items:center;padding:0 18px;text-align:center;}" +
-        ".ms-load,.ms-final{grid-area:1 / 1;display:flex;flex-direction:column;align-items:center;" +
-        "justify-content:center;transition:opacity .55s ease,transform .55s ease,visibility .55s ease;}" +
-        ".ms-load{gap:24px;opacity:1;visibility:visible;transform:scale(1);}" +
-        ".ms-final{gap:16px;opacity:0;visibility:hidden;transform:scale(.92);pointer-events:none;}" +
-        "#msGirisPerde.ms-logo .ms-load{opacity:0;visibility:hidden;transform:scale(.94);pointer-events:none;}" +
-        "#msGirisPerde.ms-logo .ms-final{opacity:1;visibility:visible;transform:scale(1);}" +
-        ".ms-marka{font-family:'Cinzel','Times New Roman',Georgia,serif;font-size:clamp(36px,5.2vw,68px);" +
-        "font-weight:400;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#f8f3e8;" +
-        "line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.35),0 0 38px rgba(201,169,110,.2);}" +
+        ".ms-ic{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;" +
+        "gap:24px;padding:0 18px;text-align:center;}" +
+        ".ms-load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;}" +
         ".ms-halka{position:relative;display:flex;align-items:center;justify-content:center;" +
         "width:clamp(126px,15vw,180px);aspect-ratio:1;}" +
         ".ms-svg{position:absolute;inset:0;width:100%;height:100%;}" +
@@ -74,10 +68,9 @@
         ".ms-don{position:absolute;inset:-15px;border-radius:50%;border:2px solid transparent;" +
         "border-top-color:#e2c692;border-right-color:rgba(226,198,146,.35);animation:msDon 2.4s linear infinite;}" +
         "@keyframes msDon{to{transform:rotate(360deg)}}" +
-        ".ms-yuzde{position:relative;z-index:2;font-family:'Montserrat',system-ui,sans-serif;" +
-        "font-size:clamp(29px,4vw,48px);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;" +
-        "color:#f4efe5;line-height:1;}" +
-        ".ms-yuzde small{font-size:.42em;font-weight:600;color:#e2c692;margin-left:.06em;vertical-align:.12em;}" +
+        ".ms-logo-img{position:absolute;z-index:2;width:62%;height:62%;object-fit:contain;border-radius:50%;" +
+        "opacity:0;filter:brightness(.6);transform:scale(.9);transform-origin:center center;" +
+        "transition:opacity .18s linear,filter .18s linear,transform .18s linear;pointer-events:none;}" +
         ".ms-alt{display:inline-flex;align-items:baseline;font-size:clamp(11px,1.2vw,14px);font-weight:600;" +
         "letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:rgba(244,239,229,.62);}" +
         ".ms-noktalar{display:inline-flex;margin-left:.1em;}" +
@@ -97,8 +90,7 @@
         "@keyframes msShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}" +
         ".ms-ar .ms-alt,.ms-ar .ms-slogan{font-family:'Tajawal','Cairo',system-ui,sans-serif;" +
         "letter-spacing:normal;text-indent:0;}" +
-        "@media (max-width:520px){.ms-load{gap:20px}.ms-final{gap:12px}" +
-        ".ms-marka{font-size:clamp(30px,9.5vw,44px);letter-spacing:.16em;text-indent:.16em}" +
+        "@media (max-width:520px){.ms-ic{gap:20px}.ms-load{gap:20px}" +
         ".ms-slogan{font-size:clamp(18px,5.4vw,24px);padding-top:16px}}" +
         "@media (prefers-reduced-motion: reduce){#msGirisPerde{display:none}}";
     (document.head || document.documentElement).appendChild(stil);
@@ -113,17 +105,7 @@
 
     var yuklemeKatmani = document.createElement("div");
     yuklemeKatmani.className = "ms-load";
-
-    var finalKatmani = document.createElement("div");
-    finalKatmani.className = "ms-final";
-
     ic.appendChild(yuklemeKatmani);
-    ic.appendChild(finalKatmani);
-
-    var marka = document.createElement("div");
-    marka.className = "ms-marka";
-    marka.textContent = "MAISSON";
-    finalKatmani.appendChild(marka);
 
     var halka = document.createElement("div");
     halka.className = "ms-halka";
@@ -149,15 +131,13 @@
     don.className = "ms-don";
     halka.appendChild(don);
 
-    var yuzde = document.createElement("div");
-    yuzde.className = "ms-yuzde";
-    var yuzdeSayi = document.createElement("span");
-    yuzdeSayi.textContent = "0";
-    var yuzdeIsaret = document.createElement("small");
-    yuzdeIsaret.textContent = "%";
-    yuzde.appendChild(yuzdeSayi);
-    yuzde.appendChild(yuzdeIsaret);
-    halka.appendChild(yuzde);
+    var logoImg = document.createElement("img");
+    logoImg.className = "ms-logo-img";
+    logoImg.src = "logo.png";
+    logoImg.alt = "";
+    logoImg.draggable = false;
+    logoImg.setAttribute("aria-hidden", "true");
+    halka.appendChild(logoImg);
 
     yuklemeKatmani.appendChild(halka);
 
@@ -169,7 +149,7 @@
     var sloganEl = document.createElement("div");
     sloganEl.className = "ms-slogan";
     sloganEl.innerHTML = metin.slogan;
-    finalKatmani.appendChild(sloganEl);
+    yuklemeKatmani.appendChild(sloganEl);
 
     if (arapca) {
         alt.setAttribute("dir", "rtl");
@@ -185,7 +165,6 @@
     var hazirLoad = false;
     var zorla = false;
     var bitti = false;
-    var logoGosterildi = false;
     var hedef = 0;
     var gosterilen = 0;
 
@@ -236,14 +215,9 @@
     function ciz() {
         var oran = gosterilen / 100;
         arc.setAttribute("stroke-dashoffset", (CEVRE * (1 - oran)).toFixed(2));
-        yuzdeSayi.textContent = String(gosterilen);
-    }
-
-    function gosterLogo() {
-        if (logoGosterildi || bitti) return;
-        logoGosterildi = true;
-        perde.classList.add("ms-logo");
-        setTimeout(bitir, LOGO_BEKLE);
+        logoImg.style.opacity = oran.toFixed(2);
+        logoImg.style.transform = "scale(" + (0.9 + oran * 0.1).toFixed(3) + ")";
+        logoImg.style.filter = "brightness(" + (0.6 + oran * 0.4).toFixed(2) + ")";
     }
 
     function bitir() {
@@ -272,7 +246,7 @@
             clearInterval(dongu);
             var gecen = Date.now() - baslangic;
             var bekle = Math.max(0, EN_AZ - gecen);
-            setTimeout(gosterLogo, bekle + 150);
+            setTimeout(bitir, bekle + BITIS_BEKLE);
         }
     }, 65);
 })();
