@@ -43,6 +43,26 @@
         .admin-table td { padding: 15px; font-size: 0.85rem; color: var(--light-text); border-bottom: 1px solid var(--border-color); vertical-align: middle; }
         .admin-table tr:hover { background-color: rgba(201, 169, 110, 0.03); }
         .admin-table img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; }
+        .form-group textarea { width: 100%; padding: 12px 15px; background-color: #0d0d0d; border: 1px solid var(--border-color); color: var(--light-text); font-family: 'Montserrat', sans-serif; resize: vertical; min-height: 96px; }
+        .form-hint { margin-top: 8px; color: var(--muted-text); font-size: 0.72rem; line-height: 1.6; }
+        .catalog-form-actions { display: flex; align-items: center; gap: 12px; }
+        .catalog-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+        .status-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+        .status-badge.active { color: #8fdf9c; border: 1px solid #2d6a3e; background: rgba(45, 106, 62, 0.12); }
+        .status-badge.passive { color: var(--gold); border: 1px solid #5a4b33; background: rgba(90, 75, 51, 0.15); }
+        .catalog-dialog { background: var(--card-bg); color: var(--light-text); border: 1px solid var(--border-color); padding: 32px; width: min(600px, 92vw); border-radius: 8px; }
+        .catalog-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+        .catalog-dialog h3 { margin: 6px 0 14px; color: var(--gold); font-family: 'Cinzel', serif; font-size: 1.5rem; letter-spacing: 2px; }
+        .catalog-kicker { color: var(--gold); font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; }
+        .catalog-detail-desc { margin: 0 0 22px; color: var(--muted-text); font-size: 0.85rem; line-height: 1.8; }
+        .catalog-detail-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 0 0 26px; }
+        .catalog-detail-meta div { border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .catalog-detail-meta dt { margin-bottom: 4px; color: var(--gold); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; }
+        .catalog-detail-meta dd { margin: 0; color: var(--light-text); font-size: 0.82rem; line-height: 1.5; }
+        .catalog-dialog-actions { display: flex; align-items: center; gap: 12px; }
+        .catalog-inline-detail { margin-top: 7px; }
+        .catalog-inline-detail summary { color: var(--gold); font-size: 0.7rem; letter-spacing: 1px; cursor: pointer; }
+        .catalog-inline-detail div { margin-top: 7px; color: var(--muted-text); font-size: 0.75rem; line-height: 1.6; }
 
         /* GİRİŞ EKRANI STİLLERİ */
         #loginScreen {
@@ -84,6 +104,7 @@
                 <li><a onclick="showTab('koleksiyon-ekle', this)">➕ Koleksiyon Ekle</a></li>
                 <li><a onclick="showTab('urun-listesi', this)">📋 Ürünleri Yönet</a></li>
                 <li><a onclick="showTab('koleksiyon-listesi', this)">📁 Koleksiyonları Yönet</a></li>
+                <li><a onclick="showTab('katalog', this)">📚 Kataloglar</a></li>
                 <li><a onclick="logoutAdmin()" style="color: #e74c3c; border-left: 3px solid transparent;">🚪 Çıkış Yap</a></li>
             </ul>
         </aside>
@@ -100,6 +121,10 @@
                     <div class="form-group">
                         <label>Kategori *</label>
                         <select id="productCategory" required><option value="">Önce Koleksiyon Ekleyin</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ürün Açıklaması</label>
+                        <textarea id="productDescription" rows="3" placeholder="Ürün detay sayfasında görünecek açıklama"></textarea>
                     </div>
                     <div class="stock-area">
                         <h4>📦 BEDEN ve STOK BİLGİLERİ</h4>
@@ -131,7 +156,7 @@
                         <select id="collectionType" required onchange="toggleCustomCategoryInput(this)">
                             <option value="">Seçiniz</option>
                             <option value="tisort">👕 Tişört</option>
-                            <option value="sweatshirt">🧥 Sweatshirt</option>
+                            <option value="sweat">🧥 Sweatshirt</option>
                             <option value="mont">🧥 Mont & Ceket</option>
                             <option value="pantolon">👖 Pantolon</option>
                             <option value="custom">➕ Yeni Kategori Yaz...</option>
@@ -171,12 +196,45 @@
                     <tbody id="collectionListTableBody"></tbody>
                 </table>
             </div>
+
+            <!-- KATALOGLAR (YALNIZCA YÖNETİCİ PANELİ) -->
+            <div id="tab-katalog" class="admin-tab">
+                <h2 class="admin-page-title">KATALOG YÖNETİMİ</h2>
+                <form class="admin-form" id="catalogForm" onsubmit="saveCatalog(event)">
+                    <h3 id="catalogFormTitle">YENİ KATALOG YÜKLE</h3>
+                    <input type="hidden" id="catalogEditId">
+                    <div class="form-row">
+                        <div class="form-group"><label>Katalog Adı *</label><input type="text" id="catalogName" maxlength="120" required></div>
+                        <div class="form-group"><label>Durum</label><select id="catalogActive"><option value="true">Aktif</option><option value="false">Pasif</option></select></div>
+                    </div>
+                    <div class="form-group"><label>Açıklama</label><textarea id="catalogDescription" rows="3" maxlength="2000" placeholder="Kısa açıklama (isteğe bağlı)"></textarea></div>
+                    <div class="form-group">
+                        <label>PDF Dosyası *</label>
+                        <div class="image-upload-box">
+                            <input type="file" id="catalogFile" accept=".pdf,application/pdf">
+                            <label for="catalogFile"><span>📄</span><span id="catalogFileLabel">PDF seçmek için tıklayın</span></label>
+                        </div>
+                        <p class="form-hint" id="catalogCurrentFile"></p>
+                        <p class="form-hint">En fazla 25 MB. PDF veritabanında parçalı saklanır ve yalnızca bu panelde erişilebilir.</p>
+                    </div>
+                    <div class="catalog-form-actions">
+                        <button type="submit" class="btn-primary" id="catalogSubmitBtn">✓ Kataloğu Yükle</button>
+                        <button type="button" class="btn-small" id="catalogCancelBtn" onclick="cancelCatalogEdit()" style="display:none;">Vazgeç</button>
+                    </div>
+                    <p id="catalogStatus" class="form-hint"></p>
+                </form>
+                <table class="admin-table">
+                    <thead><tr><th>Katalog</th><th>Durum</th><th>Dosya</th><th>İşlem</th></tr></thead>
+                    <tbody id="catalogListTableBody"></tbody>
+                </table>
+            </div>
         </main>
     </div>
 
     <script type="module" src="dil.js"></script>
     <script type="module">
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { get, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
         
         const auth = getAuth();
         const db = window.firebaseDB;
@@ -216,8 +274,10 @@
                 updateProductCategoryDropdown();
                 setupCollectionImage();
                 setupProductImages();
+                setupCatalogFile();
                 renderProductList();
                 renderCollectionList();
+                renderCatalogList();
             } else {
                 document.getElementById('loginScreen').style.display = 'flex';
                 document.getElementById('adminPanel').style.display = 'none';
@@ -226,6 +286,11 @@
 
         let productImagesArray = []; 
         let collectionImageData = '';
+        let catalogListCache = {};
+        let editingCatalogId = '';
+        let editingCatalogMeta = null;
+        const CATALOG_CHUNK_SIZE = 384 * 1024;
+        const CATALOG_MAX_FILE_SIZE = 25 * 1024 * 1024;
 
         function showTab(tabName, link) {
             document.querySelectorAll('.admin-tab').forEach(tab => tab.classList.remove('active'));
@@ -236,6 +301,7 @@
             if (tabName === 'urun-ekle') updateProductCategoryDropdown();
             if (tabName === 'urun-listesi') renderProductList();
             if (tabName === 'koleksiyon-listesi') renderCollectionList();
+            if (tabName === 'katalog') { setupCatalogFile(); renderCatalogList(); }
         }
         window.showTab = showTab;
 
@@ -257,7 +323,7 @@
             dbOnValue(collectionsRef, (snapshot) => {
                 const data = snapshot.val();
                 if (!data) { select.innerHTML = '<option value="">Önce Koleksiyon Ekleyin</option>'; return; }
-                const collections = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+                const collections = Object.keys(data).map(key => ({ id: key, ...data[key] })).filter(c => c.type !== 'catalog');
                 select.innerHTML = '<option value="">Seçiniz</option>' + collections.map(c => `<option value="${c.type}">${c.name}</option>`).join('');
             });
         }
@@ -355,6 +421,7 @@
             const price = parseInt(document.getElementById('productPrice').value);
             const category = document.getElementById('productCategory').value;
             if (!name || !price || !category) { alert("Lütfen alanları doldurun!"); return; }
+            const description = document.getElementById('productDescription').value.trim();
             const stockRows = document.querySelectorAll('#stockRowsContainer .stock-row');
             const stock = {};
             stockRows.forEach(row => {
@@ -366,7 +433,7 @@
             if (db) {
                 const productsRef = dbRef(db, 'products');
                 const newRef = dbPush(productsRef);
-                dbSet(newRef, { name: name, price: price, category: category, stock: stock, images: finalImages, image: finalImages[0] })
+                dbSet(newRef, { name: name, price: price, category: category, stock: stock, images: finalImages, image: finalImages[0], description: description })
                 .then(() => {
                     alert('✅ Ürün Firebase\'e kaydedildi!');
                     event.target.reset();
@@ -405,7 +472,7 @@
             dbOnValue(collectionsRef, (snapshot) => {
                 const data = snapshot.val();
                 if (!data) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Henüz koleksiyon yok.</td></tr>'; return; }
-                const collections = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+                const collections = Object.keys(data).map(key => ({ id: key, ...data[key] })).filter(c => c.type !== 'catalog');
                 tbody.innerHTML = collections.map(c => `
                     <tr>
                         <td><img src="${c.image}" alt="${c.name}"></td>
@@ -436,6 +503,301 @@
                 }).catch(err => alert('Hata: ' + err.message));
             });
         };
+
+        // ============================================
+        // KATALOG YÖNETİMİ (SADECE YÖNETİCİ)
+        // ============================================
+        const catEscape = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+
+        function formatFileSize(bytes) {
+            const value = Number(bytes) || 0;
+            if (!value) return '—';
+            if (value < 1024) return `${value} B`;
+            if (value < 1024 * 1024) return `${(value / 1024).toFixed(1)} KB`;
+            return `${(value / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function formatCatalogDate(value) {
+            if (!value) return '—';
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString('tr-TR');
+        }
+
+        function catalogBytesToBase64(bytes) {
+            let binary = '';
+            const part = 0x8000;
+            for (let i = 0; i < bytes.length; i += part) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + part));
+            }
+            return btoa(binary);
+        }
+
+        function catalogBase64ToBytes(base64) {
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            return bytes;
+        }
+
+        function setCatalogStatus(message) {
+            const el = document.getElementById('catalogStatus');
+            if (el) el.textContent = message || '';
+        }
+
+        function setupCatalogFile() {
+            const input = document.getElementById('catalogFile');
+            if (!input) return;
+            input.onchange = function() {
+                const label = document.getElementById('catalogFileLabel');
+                const file = this.files && this.files[0];
+                if (label) label.textContent = file ? `${file.name} (${formatFileSize(file.size)})` : 'PDF seçmek için tıklayın';
+                const current = document.getElementById('catalogCurrentFile');
+                if (current && !file) current.textContent = editingCatalogMeta && editingCatalogMeta.fileName ? `Mevcut dosya: ${editingCatalogMeta.fileName}` : '';
+            };
+        }
+
+        function renderCatalogList() {
+            const tbody = document.getElementById('catalogListTableBody');
+            if (!db || !tbody) return;
+            dbOnValue(dbRef(db, 'catalogs'), (snapshot) => {
+                const data = snapshot.val() || {};
+                catalogListCache = data;
+                const list = Object.keys(data)
+                    .map((id) => ({ id, ...data[id] }))
+                    .sort((a, b) => String(b.uploadedAt || '').localeCompare(String(a.uploadedAt || '')));
+                if (!list.length) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Henüz katalog yüklenmemiş.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = list.map((c) => {
+                    const active = c.active !== false;
+                    const fileLabel = c.fileName
+                        ? `${catEscape(c.fileName)}<br><span style="color:var(--muted-text);font-size:0.72rem;">${catEscape(formatFileSize(c.fileSize))}</span>`
+                        : 'Dosya yok';
+                    return `
+                        <tr>
+                            <td>
+                                <strong>${catEscape(c.name || 'Katalog')}</strong>
+                                <details class="catalog-inline-detail">
+                                    <summary>Detay</summary>
+                                    <div>${catEscape(c.description || 'Açıklama yok.')}</div>
+                                    <div>Yüklendi: ${catEscape(formatCatalogDate(c.uploadedAt))}</div>
+                                    <div>Güncellendi: ${catEscape(formatCatalogDate(c.updatedAt))}</div>
+                                </details>
+                            </td>
+                            <td><span class="status-badge ${active ? 'active' : 'passive'}">${active ? 'Aktif' : 'Pasif'}</span></td>
+                            <td>${fileLabel}</td>
+                            <td>
+                                <div class="catalog-actions">
+                                    <button type="button" class="btn-small" onclick="openCatalog('${c.id}')">📄 Aç</button>
+                                    <button type="button" class="btn-small" onclick="toggleCatalogActive('${c.id}')">${active ? 'Pasife Al' : 'Aktif Et'}</button>
+                                    <button type="button" class="btn-small" onclick="editCatalog('${c.id}')">Düzenle</button>
+                                    <button type="button" class="btn-danger" onclick="deleteCatalog('${c.id}')">Sil</button>
+                                </div>
+                            </td>
+                        </tr>`;
+                }).join('');
+            });
+        }
+
+        function resetCatalogForm() {
+            const form = document.getElementById('catalogForm');
+            if (form) form.reset();
+            const title = document.getElementById('catalogFormTitle');
+            const submit = document.getElementById('catalogSubmitBtn');
+            const cancel = document.getElementById('catalogCancelBtn');
+            const current = document.getElementById('catalogCurrentFile');
+            const label = document.getElementById('catalogFileLabel');
+            if (title) title.textContent = 'YENİ KATALOG YÜKLE';
+            if (submit) { submit.textContent = '✓ Kataloğu Yükle'; submit.disabled = false; }
+            if (cancel) cancel.style.display = 'none';
+            if (current) current.textContent = '';
+            if (label) label.textContent = 'PDF seçmek için tıklayın';
+            setCatalogStatus('');
+            editingCatalogId = '';
+            editingCatalogMeta = null;
+        }
+
+        function cancelCatalogEdit() {
+            resetCatalogForm();
+        }
+
+        function editCatalog(id) {
+            const c = catalogListCache[id];
+            if (!c) { alert('Katalog bulunamadı.'); return; }
+            editingCatalogId = id;
+            editingCatalogMeta = c;
+            document.getElementById('catalogEditId').value = id;
+            document.getElementById('catalogName').value = c.name || '';
+            document.getElementById('catalogDescription').value = c.description || '';
+            document.getElementById('catalogActive').value = c.active !== false ? 'true' : 'false';
+            document.getElementById('catalogFile').value = '';
+            document.getElementById('catalogFileLabel').textContent = 'Yeni PDF seçmek için tıklayın (isteğe bağlı)';
+            document.getElementById('catalogCurrentFile').textContent = c.fileName ? `Mevcut dosya: ${c.fileName}` : '';
+            document.getElementById('catalogFormTitle').textContent = 'KATALOĞU DÜZENLE';
+            document.getElementById('catalogSubmitBtn').textContent = '✓ Değişiklikleri Kaydet';
+            document.getElementById('catalogCancelBtn').style.display = 'inline-block';
+            setCatalogStatus('');
+            document.getElementById('catalogForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        async function saveCatalog(event) {
+            event.preventDefault();
+            const submit = document.getElementById('catalogSubmitBtn');
+            const id = document.getElementById('catalogEditId').value.trim();
+            const editing = !!id;
+            const name = document.getElementById('catalogName').value.trim();
+            const description = document.getElementById('catalogDescription').value.trim();
+            const active = document.getElementById('catalogActive').value === 'true';
+            const fileInput = document.getElementById('catalogFile');
+            const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+            if (!name) { alert('Lütfen katalog adını girin.'); return; }
+            if (!file && !editing) { alert('Lütfen bir PDF dosyası seçin.'); return; }
+            if (file && !/\.pdf$/i.test(file.name)) { alert('Lütfen PDF dosyası seçin.'); return; }
+            if (file && file.size > CATALOG_MAX_FILE_SIZE) { alert('PDF en fazla 25 MB olabilir.'); return; }
+            if (editing && !editingCatalogMeta) { alert('Katalog bilgisi bulunamadı; listeyi yenileyip tekrar deneyin.'); return; }
+
+            if (submit) submit.disabled = true;
+            setCatalogStatus(file ? 'PDF hazırlanıyor...' : 'Katalog güncelleniyor...');
+            let catalogId = id;
+            let wroteFileKey = '';
+            let metadataWritten = false;
+
+            try {
+                let fileKey = editing ? (editingCatalogMeta.fileKey || catalogId) : '';
+                let chunkCount = editing ? (editingCatalogMeta.chunkCount || 0) : 0;
+                let fileSize = editing ? (editingCatalogMeta.fileSize || 0) : 0;
+                let fileName = editing ? (editingCatalogMeta.fileName || '') : '';
+
+                if (file) {
+                    const bytes = new Uint8Array(await file.arrayBuffer());
+                    chunkCount = Math.ceil(bytes.length / CATALOG_CHUNK_SIZE);
+                    if (!editing) {
+                        const pushed = dbPush(dbRef(db, 'catalogs'));
+                        catalogId = pushed.key;
+                    }
+                    fileKey = editing ? `${catalogId}-${Date.now()}` : catalogId;
+                    wroteFileKey = fileKey;
+                    for (let i = 0; i < chunkCount; i++) {
+                        const part = bytes.subarray(i * CATALOG_CHUNK_SIZE, (i + 1) * CATALOG_CHUNK_SIZE);
+                        setCatalogStatus(`PDF yükleniyor... ${i + 1}/${chunkCount}`);
+                        await dbSet(dbRef(db, `catalogFiles/${fileKey}/${i}`), catalogBytesToBase64(part));
+                    }
+                    fileSize = file.size;
+                    fileName = file.name;
+                } else {
+                    if (!fileKey) fileKey = catalogId;
+                    if (!chunkCount) { alert('Mevcut katalog dosyası bulunamadı; yeni PDF seçin.'); if (submit) submit.disabled = false; setCatalogStatus(''); return; }
+                }
+
+                const now = new Date().toISOString();
+                const meta = {
+                    name,
+                    type: 'catalog',
+                    description,
+                    active,
+                    fileName,
+                    fileSize,
+                    mimeType: 'application/pdf',
+                    chunkSize: CATALOG_CHUNK_SIZE,
+                    chunkCount,
+                    fileKey,
+                    uploadedAt: editing ? (editingCatalogMeta.uploadedAt || now) : now,
+                    updatedAt: now
+                };
+                await dbSet(dbRef(db, 'catalogs/' + catalogId), meta);
+                metadataWritten = true;
+
+                if (file && editing) {
+                    const oldFileKey = editingCatalogMeta.fileKey || catalogId;
+                    if (oldFileKey && oldFileKey !== fileKey) {
+                        try { await remove(dbRef(db, 'catalogFiles/' + oldFileKey)); } catch (cleanupError) { console.warn(cleanupError); }
+                    }
+                }
+
+                alert(editing ? '✅ Katalog güncellendi!' : '✅ Katalog yüklendi!');
+                resetCatalogForm();
+            } catch (err) {
+                if (wroteFileKey && !metadataWritten) {
+                    try { await remove(dbRef(db, 'catalogFiles/' + wroteFileKey)); } catch (cleanupError) { console.warn(cleanupError); }
+                }
+                setCatalogStatus('');
+                alert('Hata: ' + (err && err.message ? err.message : err));
+            } finally {
+                if (submit) submit.disabled = false;
+            }
+        }
+
+        function toggleCatalogActive(id) {
+            const c = catalogListCache[id];
+            if (!c) return;
+            const next = { ...c, active: !(c.active !== false), updatedAt: new Date().toISOString() };
+            delete next.id;
+            dbSet(dbRef(db, 'catalogs/' + id), next)
+                .catch((err) => alert('Hata: ' + err.message));
+        }
+
+        function deleteCatalog(id) {
+            if (!confirm('Bu kataloğu silmek istediğinizden emin misiniz? Katalog kaydı ve PDF dosyası kaldırılacak.')) return;
+            const c = catalogListCache[id] || {};
+            const fileKey = c.fileKey || id;
+            remove(dbRef(db, 'catalogs/' + id))
+                .then(async () => {
+                    try { await remove(dbRef(db, 'catalogFiles/' + fileKey)); } catch (err) { console.warn(err); }
+                    alert('✅ Katalog silindi!');
+                })
+                .catch((err) => alert('Hata: ' + err.message));
+        }
+
+        async function openCatalog(id) {
+            const c = catalogListCache[id];
+            if (!c) return;
+            const viewer = window.open('', '_blank');
+            if (viewer) {
+                try {
+                    viewer.document.title = 'Katalog';
+                    viewer.document.body.style.background = '#0d0d0d';
+                    viewer.document.body.style.color = '#c9a96e';
+                    viewer.document.body.style.fontFamily = 'Montserrat, sans-serif';
+                    viewer.document.body.innerHTML = '<p style="padding:40px;">Katalog yükleniyor...</p>';
+                } catch (_) {}
+            }
+            try {
+                const fileKey = c.fileKey || id;
+                const snapshot = await get(dbRef(db, 'catalogFiles/' + fileKey));
+                const chunkData = snapshot.val();
+                if (!chunkData) throw new Error('Katalog dosyası bulunamadı.');
+                const keys = Object.keys(chunkData).sort((a, b) => Number(a) - Number(b));
+                const parts = keys.map((key) => catalogBase64ToBytes(chunkData[key]));
+                const blob = new Blob(parts, { type: c.mimeType || 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                if (viewer) {
+                    viewer.location.replace(url);
+                } else {
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.target = '_blank';
+                    link.rel = 'noopener';
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                }
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            } catch (err) {
+                if (viewer) { try { viewer.close(); } catch (_) {} }
+                alert('Katalog açılamadı: ' + (err && err.message ? err.message : err));
+            }
+        }
+
+        window.saveCatalog = saveCatalog;
+        window.cancelCatalogEdit = cancelCatalogEdit;
+        window.editCatalog = editCatalog;
+        window.deleteCatalog = deleteCatalog;
+        window.toggleCatalogActive = toggleCatalogActive;
+        window.openCatalog = openCatalog;
     </script>
 </body>
 </html>

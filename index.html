@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Cairo:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="theme.css?v=2">
+    <link rel="stylesheet" href="theme.css?v=3">
     <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
@@ -180,8 +180,9 @@
         const searchForm = document.querySelector('form.search-center');
         const searchInput = document.getElementById('siteSearch');
 
-        const CATEGORY_IMAGE_OVERRIDES = {
-            sweat: 'assets/maisson-sweat-collection.jpg'
+        const CATEGORY_IMAGE_FALLBACKS = {
+            sweat: 'assets/categories/sweat-2026.jpg',
+            tisort: 'assets/categories/tisort-2026.jpg'
         };
 
         const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -239,7 +240,21 @@
                     normalize(`${product.name || ''} ${product.category || ''}`).includes(query)
                 );
             } else {
-                list = allProducts.slice(0, 8);
+                const buckets = new Map();
+                allProducts.forEach((product) => {
+                    const key = product.category || 'diger';
+                    if (!buckets.has(key)) buckets.set(key, []);
+                    buckets.get(key).push(product);
+                });
+                const groups = Array.from(buckets.values());
+                list = [];
+                let index = 0;
+                while (list.length < 8 && groups.some((group) => group.length > index)) {
+                    groups.forEach((group) => {
+                        if (group[index] && list.length < 8) list.push(group[index]);
+                    });
+                    index += 1;
+                }
             }
 
             if (!allProducts.length) {
@@ -257,7 +272,10 @@
         function renderCollections() {
             if (!categoryGrid) return;
 
-            const collections = Object.keys(window.__maissonCollections || {}).map((key) => ({ id: key, ...window.__maissonCollections[key] }));
+            const collections = Object.keys(window.__maissonCollections || {})
+                .map((key) => ({ id: key, ...window.__maissonCollections[key] }))
+                .filter((collection) => collection.type !== 'catalog')
+                .sort((a, b) => (Number(a.sortOrder) || 999) - (Number(b.sortOrder) || 999));
             categoryGrid.dataset.count = String(collections.length);
 
             if (!collections.length) {
@@ -271,7 +289,7 @@
                 const link = collection.type
                     ? `kategori.html?type=${encodeURIComponent(collection.type)}`
                     : 'kategori.html';
-                const image = CATEGORY_IMAGE_OVERRIDES[collection.type] || collection.image || 'logo.png';
+                const image = collection.image || CATEGORY_IMAGE_FALLBACKS[collection.type] || 'logo.png';
 
                 return `
                     <a class="category-card" href="${link}">
@@ -356,6 +374,7 @@
                 dbOnValue(productsRef, function (snapshot) {
                     const data = snapshot.val();
                     allProducts = data ? Object.keys(data).map((key) => ({ id: key, ...data[key] })) : [];
+                    allProducts.sort((a, b) => (Number(a.sortOrder) || 999) - (Number(b.sortOrder) || 999));
                     productsLoaded = true;
                     renderProducts();
                 });
